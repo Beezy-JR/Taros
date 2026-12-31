@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="lawx:kind" content="app">
+<title>Ваш 2027 — выберите карту</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Onest:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+ --red:#8E0D1A; --red-deep:#6B0711; --red-bright:#B01523; --cream:#F4E7CC; --cream2:#E8D7B4;
+ --ink:#3A120F; --gold:#C9A16B;
+ --disp:'Playfair Display',Georgia,serif; --text:'Onest',system-ui,sans-serif; --hand:'Caveat',cursive;
+}
+html{-webkit-text-size-adjust:100%}
+body{
+ margin:0; min-height:100dvh; color:var(--cream);
+ font-family:var(--text); font-size:16px; line-height:1.5;
+ background:
+  radial-gradient(120% 80% at 50% -10%, #A11020 0%, rgba(161,16,32,0) 55%),
+  radial-gradient(90% 60% at 80% 110%, #7A0813 0%, rgba(122,8,19,0) 60%),
+  var(--red-deep);
+ background-attachment:fixed;
+ overflow-x:hidden;
+}
+.bg{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.star{position:absolute;display:block;background:rgba(255,236,208,.055);
+ clip-path:polygon(50% 0,58% 33%,85% 15%,67% 42%,100% 50%,67% 58%,85% 85%,58% 67%,50% 100%,42% 67%,15% 85%,33% 58%,0 50%,33% 42%,15% 15%,42% 33%)}
+.s1{width:340px;height:340px;top:-90px;left:-120px;transform:rotate(8deg)}
+.s2{width:240px;height:240px;top:44%;right:-110px;transform:rotate(-14deg)}
+.s3{width:190px;height:190px;bottom:-60px;left:-50px;transform:rotate(22deg);background:rgba(255,236,208,.04)}
+.sprig{position:absolute;width:150px;opacity:.22}
+.sp1{top:60px;right:-46px;transform:rotate(18deg)}
+.sp2{bottom:120px;left:-52px;transform:rotate(-24deg) scaleX(-1)}
+.wrap{position:relative;z-index:1;max-width:600px;margin:0 auto;padding:26px 18px 46px}
+header{text-align:center;margin-bottom:26px}
+.eyebrow{display:flex;align-items:center;justify-content:center;gap:10px;
+ font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.eyebrow i{font-style:normal;font-size:12px;opacity:.8}
+.hny{width:clamp(146px,42vw,208px);margin:14px auto 2px;transform:rotate(-3.5deg);
+ filter:drop-shadow(0 12px 18px rgba(38,1,5,.5))}
+.hny img{width:100%;display:block}
+h1{font-family:var(--disp);font-weight:500;font-size:clamp(28px,8.4vw,44px);line-height:1.06;
+ margin:12px 0 14px;letter-spacing:-.01em;text-wrap:balance}
+h1 em{font-style:italic;display:block;color:#FFF6E2}
+.lead{margin:0 auto;max-width:34ch;font-size:15px;color:rgba(244,231,204,.82)}
+.lead b{font-weight:600;color:var(--cream)}
+.lead .q{display:block;margin-top:8px;font-family:var(--disp);font-style:italic;font-size:21px;letter-spacing:.02em;color:#FFF6E2}
+.rule{width:78px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:20px auto 0}
+
+.deckwrap{position:relative;margin-top:30px}
+.deck{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stk{position:absolute;pointer-events:none;filter:drop-shadow(0 10px 16px rgba(38,1,5,.5));z-index:2}
+.ds-star{width:clamp(44px,13vw,62px);left:-14px;top:-38px;transform:rotate(-13deg)}
+.ds-bow{width:clamp(52px,15vw,74px);right:-14px;top:-32px;transform:rotate(9deg)}
+.card{
+ all:unset;display:block;position:relative;cursor:pointer;perspective:1000px;
+ transition:opacity .45s ease,transform .45s ease;-webkit-tap-highlight-color:transparent;
+}
+.card:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:6px}
+.card .flip{position:relative;display:block;aspect-ratio:62/100;transform-style:preserve-3d;
+ transition:transform .75s cubic-bezier(.4,.1,.2,1)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:3px;overflow:hidden}
+.back{
+ background:linear-gradient(160deg,#F7EBD2,#E9D8B6);
+ border:2px solid var(--red-bright);box-shadow:0 8px 22px rgba(60,3,9,.5),inset 0 0 0 1px rgba(142,13,26,.35);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--red);
+}
+.back::before{content:"";position:absolute;inset:5px;border:1px solid rgba(142,13,26,.4);pointer-events:none}
+.back .num{font-family:var(--disp);font-size:clamp(34px,11vw,50px);line-height:1;font-weight:600}
+.back .orn{font-size:12px;color:var(--red-bright);opacity:.85}
+.back .hint{font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.62;font-weight:500}
+.front{transform:rotateY(180deg);background:#F7EBD2}
+.front img{width:100%;height:100%;object-fit:cover;display:block}
+.card.is-open .flip{transform:rotateY(180deg)}
+.card.is-dim{opacity:.34;transform:scale(.94)}
+.card.is-open{transform:translateY(-4px)}
+
+.reading{margin-top:26px}
+.sheet{
+ position:relative;background:linear-gradient(170deg,#F7EBD2,#EDDDBC);color:var(--ink);
+ border-radius:4px;padding:26px 20px 22px;
+ box-shadow:0 18px 40px rgba(50,2,7,.45);
+ animation:rise .55s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.sheet::before{
+ content:"";position:absolute;inset:7px;border:1px dashed rgba(142,13,26,.45);border-radius:2px;pointer-events:none
+}
+.peek{position:absolute;top:-24px;right:14px;width:clamp(46px,13vw,64px);z-index:2;
+ transform:rotate(7deg);filter:drop-shadow(0 10px 14px rgba(50,2,7,.4))}
+.sheet-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.stamp{
+ flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:var(--red-bright);color:#FFF3DC;
+ display:grid;place-items:center;font-family:var(--disp);font-size:20px;font-weight:600;
+ box-shadow:inset 0 0 0 3px rgba(255,243,220,.35)
+}
+.sheet-head .t{min-width:0}
+.kicker{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--red-bright);font-weight:600}
+.name{font-family:var(--disp);font-size:clamp(24px,7vw,32px);line-height:1.1;margin:2px 0 0;color:var(--red)}
+.roman{font-family:var(--disp);font-size:12px;letter-spacing:.24em;color:rgba(58,18,15,.55);margin-left:4px}
+.tagline{font-family:var(--disp);font-style:italic;font-size:19px;line-height:1.35;margin:14px 0 18px;color:#5A1E18}
+.block{margin:0 0 16px}
+.h{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--red-bright);
+ font-weight:600;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.h::after{content:"";flex:1;height:1px;background:rgba(142,13,26,.25)}
+.block p{margin:0;font-size:16px;line-height:1.6;color:#421814}
+.ask{margin-top:20px;background:var(--red-bright);color:#FFF3DC;border-radius:3px;padding:14px 16px;
+ box-shadow:0 6px 16px rgba(110,7,17,.3)}
+.ask .h{color:rgba(255,243,220,.75)}
+.ask .h::after{background:rgba(255,243,220,.3)}
+.ask p{font-family:var(--disp);font-style:italic;font-size:19px;line-height:1.35;color:#FFF6E5}
+.again{margin-top:18px;display:flex;justify-content:center}
+.again button{
+ appearance:none;border:1px solid rgba(244,231,204,.45);background:transparent;color:var(--cream);
+ font-family:var(--text);font-size:15px;padding:12px 20px;border-radius:2px;cursor:pointer;
+ letter-spacing:.04em;transition:background .2s,border-color .2s;min-height:44px
+}
+.again button:hover{background:rgba(244,231,204,.1);border-color:var(--cream)}
+.shelf{position:relative;margin:36px auto 0;max-width:430px;display:flex;align-items:flex-end;
+ justify-content:center;gap:clamp(4px,2vw,12px);padding-bottom:12px}
+.shelf::after{content:"";position:absolute;left:2%;right:2%;bottom:0;height:1px;
+ background:linear-gradient(90deg,transparent,rgba(201,161,107,.85),transparent)}
+.shelf img{display:block;filter:drop-shadow(0 10px 12px rgba(38,1,5,.5))}
+.o1{width:clamp(38px,11vw,52px);transform:rotate(-4deg)}
+.o2{width:clamp(46px,13vw,62px)}
+.o3{width:clamp(32px,9vw,44px);transform:rotate(5deg)}
+.o4{width:clamp(28px,8vw,38px);transform:rotate(-6deg)}
+.o5{width:clamp(30px,9vw,42px)}
+.o6{width:clamp(34px,10vw,46px);transform:rotate(4deg)}
+footer{margin-top:24px;text-align:center;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:rgba(244,231,204,.5)}
+footer .hand{display:none}
+[hidden]{display:none!important}
+@media (max-width:360px){.deck{gap:8px}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+ <span class="star s1"></span><span class="star s2"></span><span class="star s3"></span>
+ <svg class="sprig sp1" viewBox="0 0 100 160" fill="none" stroke="#F4E7CC" stroke-width="1.2"><path d="M50 158V14"/><path d="M50 40c-16-4-24-16-24-30 14 2 22 12 24 30Z"/><path d="M50 70c16-4 24-16 24-30-14 2-22 12-24 30Z"/><path d="M50 104c-16-4-24-16-24-30 14 2 22 12 24 30Z"/></svg>
+ <svg class="sprig sp2" viewBox="0 0 100 160" fill="none" stroke="#F4E7CC" stroke-width="1.2"><path d="M50 158V14"/><path d="M50 40c-16-4-24-16-24-30 14 2 22 12 24 30Z"/><path d="M50 70c16-4 24-16 24-30-14 2-22 12-24 30Z"/><path d="M50 104c-16-4-24-16-24-30 14 2 22 12 24 30Z"/></svg>
+</div>
+<main class="wrap">
+ <header>
+  <div class="eyebrow"><i>✦</i>ARCANA<i>✦</i></div>
+  <div class="hny"><img src="assets/st/hny.png" alt="Happy New Year"></div>
+  <h1>А как пройдёт<br><em>ваш 2027 год?</em></h1>
+  <p class="lead">Выберите одну из трёх карт. Не думайте долго — доверьтесь первому впечатлению.<span class="q">1, 2 или 3?</span></p>
+  <div class="rule"></div>
+ </header>
+
+ <div class="deckwrap">
+  <img class="stk ds-star" src="assets/st/star.png" alt="">
+  <img class="stk ds-bow" src="assets/st/bow.png" alt="">
+  <div class="deck" id="deck">
+   <button class="card" data-i="0" aria-label="Карта 1">
+    <span class="flip">
+     <span class="face back"><span class="num">1</span><span class="orn">✦</span><span class="hint">нажми</span></span>
+     <span class="face front"><img src="assets/strength.jpg" alt="VIII Сила"></span>
+    </span>
+   </button>
+   <button class="card" data-i="1" aria-label="Карта 2">
+    <span class="flip">
+     <span class="face back"><span class="num">2</span><span class="orn">✦</span><span class="hint">нажми</span></span>
+     <span class="face front"><img src="assets/temperance.jpg" alt="XIV Умеренность"></span>
+    </span>
+   </button>
+   <button class="card" data-i="2" aria-label="Карта 3">
+    <span class="flip">
+     <span class="face back"><span class="num">3</span><span class="orn">✦</span><span class="hint">нажми</span></span>
+     <span class="face front"><img src="assets/magician.jpg" alt="I Маг"></span>
+    </span>
+   </button>
+  </div>
+ </div>
+
+ <div class="reading" id="reading">
+  <section class="sheet" data-i="0" hidden>
+   <img class="peek" src="assets/st/cane.png" alt="">
+   <div class="sheet-head">
+    <div class="stamp">1</div>
+    <div class="t"><div class="kicker">ваша карта</div><h2 class="name">Сила <span class="roman">VIII</span></h2></div>
+   </div>
+   <p class="tagline">Сила — не про то, что вы дожмёте. Про то, что вы́держите.</p>
+   <div class="block"><div class="h">2027 год</div><p>Вас будут проверять не катастрофами, а мелочью: чужие слова, отказы, «потерпи ещё немного». Кто ответит на это силой и злостью — потеряет больше, чем думает. Кто выдержит спокойно — заберёт своё.</p></div>
+   <div class="block"><div class="h">что несёт</div><p>Зверь внутри — страсть, злость, голод — перестаёт быть врагом. На карте его не бьют, его гладят: рука на гриве, а не палка. Вам предстоит взять свою силу в руки — не подавить, а научиться с ней жить.</p></div>
+   <div class="block"><div class="h">что делать</div><p>Перестать путать силу с напряжением: держать — это про спокойную руку, а не про сжатые зубы. Раз в месяц задавать себе один вопрос: где я терплю ради самого терпения, а не ради результата?</p></div>
+   <div class="ask"><div class="h">вопрос для вас</div><p>Где вы сейчас давите вместо того, чтобы просто держать?</p></div>
+  </section>
+
+  <section class="sheet" data-i="1" hidden>
+   <img class="peek" src="assets/st/flake.png" alt="">
+   <div class="sheet-head">
+    <div class="stamp">2</div>
+    <div class="t"><div class="kicker">ваша карта</div><h2 class="name">Умеренность <span class="roman">XIV</span></h2></div>
+   </div>
+   <p class="tagline">Не рывок, а точная доза.</p>
+   <div class="block"><div class="h">2027 год</div><p>Год, в котором выигрывает не самый быстрый, а самый точный. Вам предстоит не выбирать между двумя крайностями, а найти между ними свою пропорцию — и держать её спокойно, без надрыва.</p></div>
+   <div class="block"><div class="h">что несёт</div><p>Ангел на карте переливает воду из чаши в чашу, и ни капли не проливается: так в этом году будет собираться ваша жизнь — по капле, из того, что уже есть. Работа и желание, одиночество и близость, старая вы и новая: ничего не выбрасывается, всё идёт в дело. Дорого здесь стоит только спешка — не потому, что вы опоздаете, а потому, что сожжёте то, что копили.</p></div>
+   <div class="block"><div class="h">что делать</div><p>Найти свою меру: сколько вам на самом деле нужно людей, работы, тишины, движения. Не «всё или ничего», а «сколько именно». И доверять медленному: у этой карты результат приходит с задержкой, зато остаётся.</p></div>
+   <div class="ask"><div class="h">вопрос для вас</div><p>Какая крайность вас уже утомила?</p></div>
+  </section>
+
+  <section class="sheet" data-i="2" hidden>
+   <img class="peek" src="assets/st/ginger.png" alt="">
+   <div class="sheet-head">
+    <div class="stamp">3</div>
+    <div class="t"><div class="kicker">ваша карта</div><h2 class="name">Маг <span class="roman">I</span></h2></div>
+   </div>
+   <p class="tagline">Всё уже лежит на столе.</p>
+   <div class="block"><div class="h">2027 год</div><p>Год начала. Не «подготовки к», а настоящего старта — и он случится тем быстрее, чем раньше вы назовёте вещь своим именем.</p></div>
+   <div class="block"><div class="h">что несёт</div><p>На столе перед Магом уже разложено всё: жезл, меч, чаша, пентакль — воля, слово, чувство и деньги. Это не про магию, а про ресурс, которым вы не пользуетесь, потому что «ещё не время»: навык, контакт, канал, идея. Карта говорит: время. И напоминает вторую сторону: что назовёте вслух — начнёт собираться, о чём молчите — будет стоять.</p></div>
+   <div class="block"><div class="h">что делать</div><p>Сказать желание вслух — вслух, а не в дневник. Сделать первый шаг в течение недели: маленький, но настоящий. И перестать спрашивать «а можно?» у тех, кто не имеет права отвечать.</p></div>
+   <div class="ask"><div class="h">вопрос для вас</div><p>Что вы откладываете, потому что «ещё не готовы»?</p></div>
+  </section>
+
+  <div class="again"><button type="button" id="again" hidden>выбрать другую карту</button></div>
+ </div>
+
+ <div class="shelf" aria-hidden="true">
+  <img class="o1" src="assets/st/tree.png" alt="">
+  <img class="o2" src="assets/st/house.png" alt="">
+  <img class="o3" src="assets/st/snowman.png" alt="">
+  <img class="o4" src="assets/st/button.png" alt="">
+  <img class="o5" src="assets/st/flake.png" alt="">
+  <img class="o6" src="assets/st/ginger.png" alt="">
+ </div>
+
+ <footer>@ViktoriaTaroS</footer>
+</main>
+<script>
+(function(){
+ var KEY='arcana2027.pick',
+  cards=[].slice.call(document.querySelectorAll('.card')),
+  sheets=[].slice.call(document.querySelectorAll('.sheet')),
+  again=document.getElementById('again');
+
+ function open(i,scroll){
+  cards.forEach(function(c,k){c.classList.toggle('is-open',k===i);c.classList.toggle('is-dim',k!==i);
+   c.setAttribute('aria-expanded', k===i?'true':'false');});
+  sheets.forEach(function(s){s.hidden = +s.dataset.i!==i;});
+  again.hidden=false;
+  var act=sheets[i]; if(scroll && act){var r=act.getBoundingClientRect();
+   if(r.top<0||r.top>window.innerHeight*0.6) act.scrollIntoView({behavior:'smooth',block:'start'});}
+  try{localStorage.setItem(KEY,i)}catch(e){}
+ }
+ cards.forEach(function(c){c.addEventListener('click',function(){open(+c.dataset.i,true)})});
+ again.addEventListener('click',function(){
+  cards.forEach(function(c){c.classList.remove('is-open','is-dim')});
+  sheets.forEach(function(s){s.hidden=true});
+  again.hidden=true;
+  try{localStorage.removeItem(KEY)}catch(e){}
+  document.getElementById('deck').scrollIntoView({behavior:'smooth',block:'center'});
+ });
+ var saved=null; try{saved=localStorage.getItem(KEY)}catch(e){}
+ if(saved!==null && cards[+saved]) open(+saved,false);
+})();
+</script>
+</body>
+</html>
